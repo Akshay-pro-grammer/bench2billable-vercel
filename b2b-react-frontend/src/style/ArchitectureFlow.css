@@ -1,0 +1,364 @@
+.arch-page {
+  min-height: 100vh;
+  background: #0d1117;
+  color: #e6edf3;
+  padding: 28px 24px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.arch-container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.arch-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.arch-brand-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #a3e635;
+  background: rgba(134, 188, 37, 0.14);
+  border: 1px solid rgba(134, 188, 37, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.arch-header h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.arch-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #9ba5b4;
+}
+
+.arch-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #e6edf3;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.arch-btn:hover {
+  border-color: #86bc25;
+  background: #1c222b;
+}
+
+.arch-btn-primary {
+  background: #86bc25;
+  color: #0e1406;
+  border-color: #86bc25;
+}
+
+.arch-btn-primary:hover {
+  background: #98cf32;
+  border-color: #98cf32;
+}
+
+/* Flow filter bar */
+.arch-flows-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.arch-flow-tab {
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid #2d333b;
+  background: #161b22;
+  color: #b4bec9;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.arch-flow-tab:hover {
+  border-color: #6b7683;
+  color: #ffffff;
+}
+
+.arch-flow-tab.active {
+  background: rgba(134, 188, 37, 0.18);
+  border-color: #86bc25;
+  color: #d9f99d;
+}
+
+.arch-flow-banner {
+  background: #161b22;
+  border: 1px solid #2d333b;
+  border-left: 3px solid #86bc25;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #c9d1d9;
+  margin-bottom: 18px;
+}
+
+/* Flowchart canvas */
+.arch-board {
+  position: relative;
+  background: #11161d;
+  border: 1px solid #262c36;
+  border-radius: 14px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.arch-canvas {
+  position: relative;
+  width: 1120px;
+  height: 620px;
+  margin: 0 auto;
+}
+
+.arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.arch-edge {
+  fill: none;
+  stroke: #3b4656;
+  stroke-width: 2;
+  transition: stroke 0.2s ease, opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.arch-edge.highlighted {
+  stroke: #86bc25;
+  stroke-width: 2.8;
+}
+
+.arch-edge.dimmed {
+  opacity: 0.18;
+}
+
+.arch-edge-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: #8b949e;
+  transition: fill 0.2s ease, opacity 0.2s ease;
+}
+
+.arch-edge-label.highlighted {
+  fill: #bef264;
+}
+
+.arch-edge-label.dimmed {
+  opacity: 0.18;
+}
+
+/* Service Node Cards */
+.arch-node {
+  position: absolute;
+  width: 230px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #18202a;
+  border: 1.5px solid #2f3a48;
+  color: #e6edf3;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.2s ease, box-shadow 0.15s ease;
+}
+
+.arch-node:hover {
+  transform: translateY(-2px);
+  border-color: #65a30d;
+}
+
+.arch-node.selected {
+  border-color: #86bc25;
+  box-shadow: 0 0 0 3px rgba(134, 188, 37, 0.25);
+}
+
+.arch-node.highlighted {
+  border-color: #86bc25;
+}
+
+.arch-node.dimmed {
+  opacity: 0.26;
+}
+
+.arch-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.arch-node-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.arch-node-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arch-port {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #0d1117;
+  color: #a3e635;
+  border: 1px solid #2b3440;
+  flex-shrink: 0;
+}
+
+.arch-node-desc {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  line-height: 1.38;
+  color: #9ba5b4;
+}
+
+.arch-node-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.arch-db-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.arch-db-badge.stateless {
+  background: rgba(148, 163, 184, 0.12);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+.arch-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 10.5px;
+}
+
+.arch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.arch-dot.up {
+  background: #22c55e;
+  box-shadow: 0 0 6px #22c55e;
+}
+
+.arch-dot.down {
+  background: #ef4444;
+}
+
+/* Bottom Detail Inspector */
+.arch-inspector {
+  margin-top: 18px;
+  background: #161b22;
+  border: 1px solid #2d333b;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.arch-inspector-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.arch-inspector-head h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.arch-inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.arch-inspector-block h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #8b949e;
+}
+
+.arch-inspector-block ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: #d0d7de;
+  line-height: 1.55;
+}
+
+.arch-inspector-block code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #bef264;
+  background: #0d1117;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
